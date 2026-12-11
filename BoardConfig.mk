@@ -17,9 +17,15 @@ BOARD_FLASH_BLOCK_SIZE := 131072
 BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_USERIMAGES_USE_EXT4 := true
 
+TARGET_KERNEL_SOURCE := kernel/samsung/j13g
+TARGET_KERNEL_CONFIG := cyanogenmod_j13g_defconfig
+TARGET_KERNEL_CROSS_COMPILE_PREFIX := arm-eabi-
+KERNEL_TOOLCHAIN := $(abspath prebuilts/gcc/linux-x86/arm/arm-eabi-4.7/bin)
+J13G_RECOVERY_KERNEL_CMDLINE := androidboot.hardware=sc8830 androidboot.selinux=permissive
+
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_PAGESIZE := 2048
-BOARD_KERNEL_CMDLINE := console=ttyS1,115200n8 androidboot.hardware=sc8830 androidboot.selinux=permissive
+BOARD_KERNEL_CMDLINE := console=ttyS1,115200n8 $(J13G_RECOVERY_KERNEL_CMDLINE)
 BOARD_MKBOOTIMG_ARGS := --kernel_offset 0x00008000 --ramdisk_offset 0x01000000 --tags_offset 0x00000100
 BOARD_CUSTOM_MKBOOTIMG := $(DEVICE_PATH)/tools/pack-recovery.py
 BOARD_CUSTOM_BOOTIMG_MK := $(DEVICE_PATH)/recovery-image.mk

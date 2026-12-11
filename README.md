@@ -22,7 +22,7 @@ m recoveryimage
 
 The manifest uses the upstream `twrp-11` manifest branch and pins TeamWin recovery to the Android 11 revision that declares `3.7.0_11`. The output is `out/target/product/j13g/recovery.img`.
 
-The `recoveryimage` target builds the pinned J1 kernel and all four device trees from source. It uses LZMA compression for both the kernel and the recovery ramdisk. The `eng` product requests permissive SELinux in both the boot image command line and the recovery kernel's fallback arguments. The ordinary LineageOS kernel configuration lives in its original tree.
+`BoardConfig.mk` selects `cyanogenmod_j13g_defconfig` from the pinned kernel. `recovery-image.mk` applies the recovery settings and builds the kernel and all four device trees as part of `recoveryimage`. It uses LZMA compression for both the kernel and the recovery ramdisk. The `eng` product requests permissive SELinux in both the boot image command line and the recovery kernel's fallback arguments. The ordinary LineageOS kernel configuration lives in its original tree.
 
 The packer uses 2 KiB pages, kernel address `0x8000`, ramdisk address `0x01000000`, tags address `0x100`, and the four J1 device trees in a separate legacy Spreadtrum table. It rejects images over **16,777,216 bytes**, including the Samsung footer. MTP, encrypted backups, exFAT, Bash, Nano and timezone data are omitted. Data decryption is outside this minimal configuration.
 
