@@ -1,0 +1,2 @@
+PRODUCT_MAKEFILES := $(LOCAL_DIR)/twrp_j13g.mk
+COMMON_LUNCH_CHOICES := twrp_j13g-eng

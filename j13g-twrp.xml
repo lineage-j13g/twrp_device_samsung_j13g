@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<manifest>
+  <remote name="j13g" fetch="https://github.com/lineage-j13g" />
+  <remote name="omnirom" fetch="https://github.com/omnirom" />
+  <extend-project name="android_bootable_recovery" path="bootable/recovery" revision="8bd48201c3ed825a0acecc0e6dcf125449ab1ec2" upstream="refs/heads/android-11" />
+  <project name="android_kernel_samsung_j13g" path="kernel/samsung/j13g" remote="j13g" revision="08887f892909b03f7049773a266d604722875b79" upstream="refs/heads/lineage-17.1" clone-depth="1" />
+  <project name="android_prebuilts_gcc_linux-x86_arm_arm-eabi-4.7" path="prebuilts/gcc/linux-x86/arm/arm-eabi-4.7" remote="omnirom" revision="8b880805d454664b3eed11d0f053cdeafa1ff06e" upstream="refs/heads/android-5.1" clone-depth="1" />
+</manifest>
