@@ -59,10 +59,24 @@ On device, mount System in TWRP and run `adb shell cat /proc/mounts`.
 Look for `/system_root` with the installed filesystem type and the `ro`
 option. No format or wipe is needed for this check.
 
+## Recovery controls
+
+Advanced Wipe lists System separately. **Wiping System removes Android.**
+For EROFS, the confirmed wipe creates an empty ext4 filesystem. Install a
+complete ROM before rebooting to Android. Factory Reset does not select
+System. To check the menu safely, open Advanced Wipe and go back without
+swiping.
+
+The status bar reads the J13G CPU sensor from thermal zone 1
+(`sprd_thermal_zone0`). The Reboot menu retains Download Mode and hides
+Bootloader. Pressing the built-in Home key on the Install page should
+return to the main menu. External keyboards keep their normal Home key.
+
 ## USB and ADB
 
 Run `sh device/samsung/j13g/apply-patches.sh` after sync in a dedicated
-TWRP checkout. It patches TeamWin Android 11's `system/core/adb` for the
+TWRP checkout. It patches the recovery UI for Home and System wipes, and
+patches TeamWin Android 11's `system/core/adb` for the
 J1 kernel, which lacks asynchronous FunctionFS I/O. Repeating the command
 on an already patched checkout is safe. The SC8830 recovery init file
 selects blocking transfers for adbd and sideload. TWRP still manages

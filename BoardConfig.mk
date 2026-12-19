@@ -36,6 +36,9 @@ TARGET_RECOVERY_PIXEL_FORMAT := "RGBX_8888"
 RECOVERY_VARIANT := twrp
 TW_THEME := portrait_mdpi
 TW_HAS_DOWNLOAD_MODE := true
+TW_NO_REBOOT_BOOTLOADER := true
+# sprd_thermal_zone0 reports whole degrees Celsius. Zone 0 is the fuel gauge.
+TW_CUSTOM_CPU_TEMP_PATH := /sys/class/thermal/thermal_zone1/temp
 TW_BRIGHTNESS_PATH := /sys/class/backlight/panel/brightness
 TW_EXCLUDE_MTP := true
 TW_EXCLUDE_APEX := true

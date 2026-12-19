@@ -1,0 +1,29 @@
+diff --git a/gui/action.cpp b/gui/action.cpp
+index d5b8c8f..6ff59e7 100755
+--- a/gui/action.cpp
++++ b/gui/action.cpp
+@@ -1185,5 +1185,11 @@ int GUIAction::wipe(std::string arg)
+ 					}
+ 					if (!skip) {
+-						if (!PartitionManager.Wipe_By_Path(wipe_path)) {
++						// Only an explicit Advanced Wipe of EROFS System needs a new filesystem.
++						TWPartition* system_part = wipe_path == PartitionManager.Get_Android_Root_Path()
++							? PartitionManager.Find_Partition_By_Path(wipe_path) : nullptr;
++						bool wiped = system_part && system_part->Current_File_System == "erofs"
++							? PartitionManager.Wipe_By_Path(wipe_path, "ext4")
++							: PartitionManager.Wipe_By_Path(wipe_path);
++						if (!wiped) {
+ 							gui_msg(Msg(msg::kError, "unable_to_wipe=Unable to wipe {1}.")(wipe_path));
+ 							ret_val = false;
+diff --git a/minuitwrp/events.cpp b/minuitwrp/events.cpp
+index 80794a1..405f8fe 100644
+--- a/minuitwrp/events.cpp
++++ b/minuitwrp/events.cpp
+@@ -480,4 +480,7 @@ static int vk_modify(struct ev *e, struct input_event *ev)
+ 	// Handle keyboard events, value of 1 indicates key down, 0 indicates key up
+ 	if (ev->type == EV_KEY) {
++		// The J13G keypad reports KEY_HOME. Keep cursor Home on external keyboards.
++		if (ev->code == KEY_HOME && strcmp(e->deviceName, "sci-keypad") == 0)
++			ev->code = KEY_HOMEPAGE;
+ 		return 0;
+ 	}
