@@ -14,6 +14,7 @@ mkdir -p .repo/local_manifests device/samsung/j13g
 cp "$TREE/j13g-twrp.xml" .repo/local_manifests/
 git -C "$TREE" archive HEAD | tar -x -C device/samsung/j13g
 repo sync -c -j8 --fail-fast
+sh device/samsung/j13g/apply-patches.sh
 
 source build/envsetup.sh
 lunch twrp_j13g-eng
@@ -33,3 +34,19 @@ The SPRD table builder comes from `lineage-j13g/android_device_samsung_scx35-com
 The full TWRP userspace build and handset boot require separate verification. The local packaging tests use a synthetic ramdisk. An image from that test is unsuitable for flashing.
 
 The source-build rule produced a 3,659,744-byte LZMA-compressed kernel with GCC 4.7. The test image included the four J1 DTBs and the Samsung footer. The maximum aligned compressed ramdisk size is **12,890,112 bytes** with that kernel. A synthetic payload at the limit passed and a payload one byte larger was rejected.
+
+## USB and ADB
+
+Run `sh device/samsung/j13g/apply-patches.sh` after sync in a dedicated
+TWRP checkout. It patches TeamWin Android 11's `system/core/adb` for the
+J1 kernel, which lacks asynchronous FunctionFS I/O. Repeating the command
+on an already patched checkout is safe. The SC8830 recovery init file
+selects blocking transfers for adbd and sideload. TWRP still manages
+the USB gadget, FunctionFS mount and daemon lifecycle. MTP stays disabled.
+
+Ported from [J13G ADB](https://github.com/lineage-j13g/android_device_samsung_j13g/tree/892dae9267aa/patches/packages_modules_adb)
+and [SCX35 recovery init](https://github.com/lineage-j13g/android_device_samsung_scx35-common/blob/40d666f179a9/rootdir/init.recovery.sc8830.rc).
+
+On hardware, check `adb devices`, run `adb shell getprop sys.usb.ffs.aio_compat`
+(expect `true`), then unplug and reconnect. Enter ADB Sideload in TWRP,
+verify the host reports `sideload`, cancel and confirm the shell returns.
