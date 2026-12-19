@@ -42,5 +42,6 @@ TW_EXCLUDE_APEX := true
 TW_EXCLUDE_NANO := true
 TW_EXCLUDE_BASH := true
 TW_EXCLUDE_TZDATA := true
-TW_EXCLUDE_ENCRYPTED_BACKUPS := true
+# Leave TW_EXCLUDE_ENCRYPTED_BACKUPS unset. TeamWin android-11 links
+# libopenaes for any nonempty value but skips building it for true.
 TW_NO_EXFAT := true
