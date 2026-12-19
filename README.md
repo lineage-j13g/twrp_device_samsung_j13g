@@ -33,6 +33,12 @@ The SPRD table builder comes from `lineage-j13g/android_device_samsung_scx35-com
 
 The full TWRP userspace build and handset boot require separate verification. The local packaging tests use a synthetic ramdisk. An image from that test is unsuitable for flashing.
 
+With J13G kernel `48e0e577466f` and GCC 4.7, the LZMA kernel measured
+3,794,632 bytes and the four-DTB table measured 223,232 bytes. The packer
+accepted a synthetic ramdisk of 12,754,944 bytes and rejected one byte
+more. A host build of TWRP's libblkid identified both an ext4 sample and
+a legacy LZ4HC EROFS sample. Mounting on the handset remains untested.
+
 ## System partition
 
 The [LineageOS 19.1 J13G recovery fstab](https://github.com/lineage-j13g/android_device_samsung_j13g/blob/892dae9267aa/rootdir/recovery.fstab)
@@ -46,9 +52,8 @@ Use the J13G `lineage-19.1` kernel pinned in `j13g-twrp.xml` for the
 EROFS backport and legacy LZ4 compression support. For an existing checkout,
 refresh the local manifest before syncing. When the kernel provides EROFS,
 the build checks that the driver and compression support are built in.
-The GitHub Actions workflow clones the kernel separately. Builds using its
-`lineage-16.0` kernel can only mount ext4 system images. Select the
-`lineage-19.1` kernel there for EROFS support.
+GitHub Actions clones the `lineage-19.1` kernel branch separately. Older
+`lineage-16.0` kernels can only mount ext4 system images.
 
 On device, mount System in TWRP and run `adb shell cat /proc/mounts`.
 Look for `/system_root` with the installed filesystem type and the `ro`
