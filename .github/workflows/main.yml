@@ -57,6 +57,7 @@ jobs:
     - name: Building TWRP
       run: |
         cd ~/TWRP
+        bash device/samsung/j13g/apply-patches.sh
         source build/envsetup.sh
         export ALLOW_MISSING_DEPENDENCIES=true
         export LC_ALL="C"
