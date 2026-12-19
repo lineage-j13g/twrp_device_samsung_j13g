@@ -10,13 +10,23 @@ j13g_kernel_make := PATH="/usr/bin:/bin:$$PATH" /usr/bin/make -C "$(abspath $(TA
 j13g_kernel_config := $(j13g_kernel_out)/.config
 j13g_defconfig := $(TARGET_KERNEL_SOURCE)/arch/$(TARGET_ARCH)/configs/$(TARGET_KERNEL_CONFIG)
 
+ifneq ($(wildcard $(TARGET_KERNEL_SOURCE)/fs/erofs/Kconfig),)
+j13g_erofs_config := --enable EROFS_FS --enable EROFS_FS_ZIP
+else
+$(warning J13G kernel lacks EROFS support. Only ext4 system images will mount)
+endif
+
 $(j13g_kernel_config): $(j13g_defconfig) $(j13g_tree)/BoardConfig.mk $(j13g_tree)/recovery-image.mk $(TARGET_KERNEL_SOURCE)/scripts/config
 	$(hide) mkdir -p "$(j13g_kernel_out)"
 	$(hide) $(j13g_kernel_make) $(TARGET_KERNEL_CONFIG)
 	$(hide) $(TARGET_KERNEL_SOURCE)/scripts/config --file "$@" \
-	    --enable RD_LZMA --enable KERNEL_LZMA --disable KERNEL_GZIP \
+	    $(j13g_erofs_config) --enable RD_LZMA --enable KERNEL_LZMA --disable KERNEL_GZIP \
 	    --set-str CMDLINE '$(J13G_RECOVERY_KERNEL_CMDLINE)'
 	$(hide) $(j13g_kernel_make) olddefconfig
+ifneq ($(j13g_erofs_config),)
+	$(hide) grep -qx 'CONFIG_EROFS_FS=y' "$@"
+	$(hide) grep -qx 'CONFIG_EROFS_FS_ZIP=y' "$@"
+endif
 	$(hide) grep -qx 'CONFIG_RD_LZMA=y' "$@"
 	$(hide) grep -qx 'CONFIG_KERNEL_LZMA=y' "$@"
 

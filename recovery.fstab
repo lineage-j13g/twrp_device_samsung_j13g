@@ -1,5 +1,7 @@
 # SM-J100H / SM-J100H/DS. Names are case-sensitive.
-/system      ext4  /dev/block/platform/sprd-sdhci.3/by-name/system    flags=backup=1
+# TWRP v2 merges these entries. Keep ext4 first and probe the installed image.
+/dev/block/platform/sprd-sdhci.3/by-name/system /system ext4  ro wait,backup=1
+/dev/block/platform/sprd-sdhci.3/by-name/system /system erofs ro wait
 /data        ext4  /dev/block/platform/sprd-sdhci.3/by-name/userdata  flags=backup=1
 /cache       ext4  /dev/block/platform/sprd-sdhci.3/by-name/CSC
 /efs         ext4  /dev/block/platform/sprd-sdhci.3/by-name/efs       flags=backup=1

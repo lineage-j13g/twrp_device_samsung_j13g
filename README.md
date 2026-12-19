@@ -1,6 +1,6 @@
 # TWRP 3.7.0-11.0 for Samsung Galaxy J1 3G
 
-Experimental recovery tree for the SM-J100H and SM-J100H/DS (`j13g`). It uses the J1's ARM kernel and seven recovery fstab entries for system, data, cache, EFS, boot, recovery, and a FAT microSD card.
+Experimental recovery tree for the SM-J100H and SM-J100H/DS (`j13g`). It uses the J1's ARM kernel and seven recovery mount points for system, data, cache, EFS, boot, recovery, and a FAT microSD card.
 
 ## Build
 
@@ -33,7 +33,26 @@ The SPRD table builder comes from `lineage-j13g/android_device_samsung_scx35-com
 
 The full TWRP userspace build and handset boot require separate verification. The local packaging tests use a synthetic ramdisk. An image from that test is unsuitable for flashing.
 
-The source-build rule produced a 3,659,744-byte LZMA-compressed kernel with GCC 4.7. The test image included the four J1 DTBs and the Samsung footer. The maximum aligned compressed ramdisk size is **12,890,112 bytes** with that kernel. A synthetic payload at the limit passed and a payload one byte larger was rejected.
+## System partition
+
+The [LineageOS 19.1 J13G recovery fstab](https://github.com/lineage-j13g/android_device_samsung_j13g/blob/892dae9267aa/rootdir/recovery.fstab)
+lists ext4 first and EROFS second on the same system block device.
+TWRP merges the two v2 entries and uses libblkid to detect the installed
+filesystem. Both entries request read-only mounts. EROFS cannot be remounted
+writable. Installing an EROFS ROM requires a complete system image. Changing
+the fstab does not convert an existing ext4 installation.
+
+Use the J13G `lineage-19.1` kernel pinned in `j13g-twrp.xml` for the
+EROFS backport and legacy LZ4 compression support. For an existing checkout,
+refresh the local manifest before syncing. When the kernel provides EROFS,
+the build checks that the driver and compression support are built in.
+The GitHub Actions workflow clones the kernel separately. Builds using its
+`lineage-16.0` kernel can only mount ext4 system images. Select the
+`lineage-19.1` kernel there for EROFS support.
+
+On device, mount System in TWRP and run `adb shell cat /proc/mounts`.
+Look for `/system_root` with the installed filesystem type and the `ro`
+option. No format or wipe is needed for this check.
 
 ## USB and ADB
 
