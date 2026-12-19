@@ -51,7 +51,7 @@ jobs:
         curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ~/.bin/repo
         python3 ~/.bin/repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-11
         git clone --branch android-11 --single-branch https://github.com/lineage-j13g/twrp_device_samsung_j13g.git ~/TWRP/device/samsung/j13g
-        git clone --branch lineage-16.0 --single-branch https://github.com/lineage-j13g/android_kernel_samsung_j13g ~/TWRP/kernel/samsung/j13g
+        git clone --branch lineage-19.1 --single-branch https://github.com/lineage-j13g/android_kernel_samsung_j13g ~/TWRP/kernel/samsung/j13g
         git clone --branch android-5.1 --single-branch https://github.com/omnirom/android_prebuilts_gcc_linux-x86_arm_arm-eabi-4.7 ~/TWRP/prebuilts/gcc/linux-x86/arm/arm-eabi-4.7
         python3 ~/.bin/repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune -j$(nproc --all)
     - name: Building TWRP
