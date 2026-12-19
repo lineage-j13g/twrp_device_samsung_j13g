@@ -27,7 +27,7 @@ $(INSTALLED_KERNEL_TARGET): $(j13g_kernel_config) $(j13g_kernel_inputs) $(j13g_c
 
 $(j13g_dtbtool): $(j13g_tree)/tools/dtbtool.c
 	$(hide) mkdir -p $(dir $@)
-	$(hide) /usr/bin/cc -O2 $< -o $@
+	$(hide) PATH="/usr/bin:/bin:$$PATH" /usr/bin/cc -O2 "$<" -o "$@"
 
 $(j13g_dt_image): $(INSTALLED_KERNEL_TARGET) $(j13g_dtbtool)
 	$(hide) $(j13g_dtbtool) -o $@ -s $(BOARD_KERNEL_PAGESIZE) -p "$(j13g_kernel_out)/scripts/dtc/" "$(j13g_kernel_out)/arch/arm/boot/dts/"
