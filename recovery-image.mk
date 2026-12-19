@@ -1,11 +1,12 @@
 j13g_tree := device/samsung/j13g
 j13g_kernel_inputs := $(shell find -H $(TARGET_KERNEL_SOURCE) \( -name .git -o -name Documentation \) -prune -o -type f -print | LC_ALL=C sort)
 j13g_cross_compile := $(KERNEL_TOOLCHAIN)/$(TARGET_KERNEL_CROSS_COMPILE_PREFIX)
-j13g_kernel_out := $(abspath $(PRODUCT_OUT)/obj/TWRP_KERNEL_OBJ)
+# Keep Kati targets under PRODUCT_OUT. Only Kbuild needs an absolute O= after make -C.
+j13g_kernel_out := $(PRODUCT_OUT)/obj/TWRP_KERNEL_OBJ
 j13g_dtbtool := $(PRODUCT_OUT)/obj/dtbToolCM
 j13g_dt_image := $(PRODUCT_OUT)/dt.img
 
-j13g_kernel_make := PATH="/usr/bin:/bin:$$PATH" /usr/bin/make -C "$(abspath $(TARGET_KERNEL_SOURCE))" O="$(j13g_kernel_out)" ARCH=$(TARGET_ARCH) CROSS_COMPILE="$(j13g_cross_compile)"
+j13g_kernel_make := PATH="/usr/bin:/bin:$$PATH" /usr/bin/make -C "$(abspath $(TARGET_KERNEL_SOURCE))" O="$(abspath $(j13g_kernel_out))" ARCH=$(TARGET_ARCH) CROSS_COMPILE="$(j13g_cross_compile)"
 j13g_kernel_config := $(j13g_kernel_out)/.config
 j13g_defconfig := $(TARGET_KERNEL_SOURCE)/arch/$(TARGET_ARCH)/configs/$(TARGET_KERNEL_CONFIG)
 
@@ -21,7 +22,7 @@ $(j13g_kernel_config): $(j13g_defconfig) $(j13g_tree)/BoardConfig.mk $(j13g_tree
 
 $(INSTALLED_KERNEL_TARGET): $(j13g_kernel_config) $(j13g_kernel_inputs) $(j13g_cross_compile)gcc
 	$(call pretty,"Building J1 recovery kernel and device trees")
-	$(hide) $(j13g_kernel_make) -j$(if $(JOBS),$(JOBS),$(shell /usr/bin/nproc)) zImage dtbs
+	$(hide) $(j13g_kernel_make) -j$(if $(JOBS),$(JOBS),$$(/usr/bin/nproc)) zImage dtbs
 	$(hide) cp "$(j13g_kernel_out)/arch/$(TARGET_ARCH)/boot/zImage" "$@"
 
 $(j13g_dtbtool): $(j13g_tree)/tools/dtbtool.c
