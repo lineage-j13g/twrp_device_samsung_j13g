@@ -18,10 +18,15 @@ BOARD_CACHEIMAGE_FILE_SYSTEM_TYPE := ext4
 TARGET_USERIMAGES_USE_EXT4 := true
 
 TARGET_KERNEL_SOURCE := kernel/samsung/j13g
-TARGET_KERNEL_CONFIG := cyanogenmod_j13g_defconfig
-TARGET_KERNEL_CROSS_COMPILE_PREFIX := arm-eabi-
-KERNEL_TOOLCHAIN := $(abspath prebuilts/gcc/linux-x86/arm/arm-eabi-4.7/bin)
+TARGET_KERNEL_CONFIG := sprd_sc7727s_defconfig
+# Linux 4.19 is tested with the host's GCC 13 cross compiler (Debian and Ubuntu:
+# gcc-arm-linux-gnueabi). Another one needs GCC 4.9 or later.
+TARGET_KERNEL_CROSS_COMPILE_PREFIX := arm-linux-gnueabi-
+KERNEL_TOOLCHAIN := /usr/bin
+# S-Boot ignores the command line in the image, so it is built into the kernel.
 J13G_RECOVERY_KERNEL_CMDLINE := androidboot.hardware=sc8830 androidboot.selinux=permissive
+# Board revisions r00, r00-4gb, r01 and r02
+J13G_RECOVERY_DTBS := 4
 
 BOARD_KERNEL_BASE := 0x00000000
 BOARD_KERNEL_PAGESIZE := 2048
@@ -37,9 +42,11 @@ RECOVERY_VARIANT := twrp
 TW_THEME := portrait_mdpi
 TW_HAS_DOWNLOAD_MODE := true
 TW_NO_REBOOT_BOOTLOADER := true
-# sprd_thermal_zone0 reports whole degrees Celsius. Zone 0 is the fuel gauge.
+# The CPU sensor, in thousandths of a degree. Zone 0 is the battery.
 TW_CUSTOM_CPU_TEMP_PATH := /sys/class/thermal/thermal_zone1/temp
 TW_BRIGHTNESS_PATH := /sys/class/backlight/panel/brightness
+# 4.19 has configfs instead of android_usb, see rootdir/init.recovery.sc8830.rc
+TW_EXCLUDE_DEFAULT_USB_INIT := true
 TW_EXCLUDE_MTP := true
 TW_EXCLUDE_APEX := true
 TW_EXCLUDE_NANO := true
