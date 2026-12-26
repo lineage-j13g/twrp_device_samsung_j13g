@@ -27,7 +27,7 @@ jobs:
         sudo add-apt-repository ppa:deadsnakes/ppa
         sudo add-apt-repository universe
         sudo apt-get update
-        sudo apt-get install -y bc bison build-essential ccache curl flex axel g++-multilib gcc-multilib git git-lfs gnupg gperf imagemagick protobuf-compiler python3-protobuf lib32readline-dev lib32z1-dev libdw-dev libelf-dev lz4 libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush rsync schedtool squashfs-tools xsltproc zip zlib1g-dev
+        sudo apt-get install -y gcc-arm-linux-gnueabi bc bison build-essential ccache curl flex axel g++-multilib gcc-multilib git git-lfs gnupg gperf imagemagick protobuf-compiler python3-protobuf lib32readline-dev lib32z1-dev libdw-dev libelf-dev lz4 libsdl1.2-dev libssl-dev libxml2 libxml2-utils lzop pngcrush rsync schedtool squashfs-tools xsltproc zip zlib1g-dev
         wget https://archive.ubuntu.com/ubuntu/pool/universe/n/ncurses/libtinfo5_6.3-2_amd64.deb && sudo dpkg -i libtinfo5_6.3-2_amd64.deb && rm -f libtinfo5_6.3-2_amd64.deb
         wget https://archive.ubuntu.com/ubuntu/pool/universe/n/ncurses/libncurses5_6.3-2_amd64.deb && sudo dpkg -i libncurses5_6.3-2_amd64.deb && rm -f libncurses5_6.3-2_amd64.deb
         cd /usr/local/src
@@ -50,9 +50,8 @@ jobs:
         mkdir ~/.bin
         curl http://commondatastorage.googleapis.com/git-repo-downloads/repo > ~/.bin/repo
         python3 ~/.bin/repo init --depth=1 -u https://github.com/minimal-manifest-twrp/platform_manifest_twrp_aosp.git -b twrp-11
-        git clone --branch android-11 --single-branch https://github.com/lineage-j13g/twrp_device_samsung_j13g.git ~/TWRP/device/samsung/j13g
-        git clone --branch lineage-19.1 --single-branch https://github.com/lineage-j13g/android_kernel_samsung_j13g ~/TWRP/kernel/samsung/j13g
-        git clone --branch android-5.1 --single-branch https://github.com/omnirom/android_prebuilts_gcc_linux-x86_arm_arm-eabi-4.7 ~/TWRP/prebuilts/gcc/linux-x86/arm/arm-eabi-4.7
+        git clone --branch android-11-4.19 --single-branch https://github.com/lineage-j13g/twrp_device_samsung_j13g.git ~/TWRP/device/samsung/j13g
+        git clone --branch android-4.19 --single-branch --depth=1 https://github.com/lineage-j13g/android_kernel_samsung_j13g ~/TWRP/kernel/samsung/j13g
         python3 ~/.bin/repo sync -c --force-sync --optimized-fetch --no-tags --no-clone-bundle --prune -j$(nproc --all)
     - name: Building TWRP
       run: |
