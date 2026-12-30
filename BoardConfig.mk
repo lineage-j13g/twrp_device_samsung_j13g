@@ -22,7 +22,7 @@ TARGET_KERNEL_CONFIG := sprd_sc7727s_defconfig
 # Linux 4.19 is tested with the host's GCC 13 cross compiler (Debian and Ubuntu:
 # gcc-arm-linux-gnueabi). Another one needs GCC 4.9 or later.
 TARGET_KERNEL_CROSS_COMPILE_PREFIX := arm-linux-gnueabi-
-KERNEL_TOOLCHAIN := /usr/bin
+KERNEL_TOOLCHAIN := /opt/toolchains/arm-linux-gnueabi/bin
 # S-Boot ignores the command line in the image, so it is built into the kernel.
 J13G_RECOVERY_KERNEL_CMDLINE := androidboot.hardware=sc8830 androidboot.selinux=permissive
 # Board revisions r00, r00-4gb, r01 and r02
