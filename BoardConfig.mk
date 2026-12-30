@@ -47,7 +47,7 @@ TW_CUSTOM_CPU_TEMP_PATH := /sys/class/thermal/thermal_zone1/temp
 TW_BRIGHTNESS_PATH := /sys/class/backlight/panel/brightness
 # 4.19 has configfs instead of android_usb, see rootdir/init.recovery.sc8830.rc
 TW_EXCLUDE_DEFAULT_USB_INIT := true
-TW_EXCLUDE_MTP := true
+# TW_EXCLUDE_MTP must stay unset: any value leaves MTP out
 TW_EXCLUDE_APEX := true
 TW_EXCLUDE_NANO := true
 TW_EXCLUDE_BASH := true

@@ -1,10 +1,13 @@
 # SM-J100H / SM-J100H/DS. Names are case-sensitive.
-# TWRP v2 merges these entries. Keep ext4 first and probe the installed image.
+#
+# Read by init as well as by TWRP, and init gives up on the whole file at the
+# first line that has not five columns: only such lines here. TWRP's own, longer
+# lines are in twrp.flags.
+#
+# TWRP merges the two entries of system. Keep ext4 first and probe the installed image.
 /dev/block/platform/sprd-sdhci.3/by-name/system /system ext4  ro wait,backup=1,wipeingui
 /dev/block/platform/sprd-sdhci.3/by-name/system /system erofs ro wait
-/data        ext4  /dev/block/platform/sprd-sdhci.3/by-name/userdata  flags=backup=1
-/cache       ext4  /dev/block/platform/sprd-sdhci.3/by-name/CSC
-/efs         ext4  /dev/block/platform/sprd-sdhci.3/by-name/efs       flags=backup=1
-/boot        emmc  /dev/block/platform/sprd-sdhci.3/by-name/KERNEL    flags=backup=1;flashimg
-/recovery    emmc  /dev/block/platform/sprd-sdhci.3/by-name/RECOVERY  flags=backup=1;flashimg
-/external_sd vfat  /dev/block/mmcblk1p1 /dev/block/mmcblk1            flags=removable;storage;wipeingui;display="Micro SD card"
+# This phone has no misc partition, and init refuses "reboot recovery" without
+# one. So it gets a RAM disk: the kernel tells the boot loader where to go
+# through a register, nothing reads this misc.
+/dev/block/ram0 /misc emmc defaults defaults

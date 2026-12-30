@@ -22,6 +22,8 @@ $(j13g_kernel_config): $(j13g_defconfig) $(j13g_tree)/BoardConfig.mk $(j13g_tree
 	$(hide) grep -qx 'CONFIG_EROFS_FS=y' "$@"
 	$(hide) grep -qx 'CONFIG_EROFS_FS_ZIP=y' "$@"
 	$(hide) grep -qx 'CONFIG_USB_CONFIGFS_F_FS=y' "$@"
+	$(hide) grep -qx 'CONFIG_QUOTA=y' "$@"
+	$(hide) grep -qx 'CONFIG_BLK_DEV_RAM=y' "$@"
 	$(hide) grep -qx 'CONFIG_RD_LZMA=y' "$@"
 	$(hide) grep -qx 'CONFIG_KERNEL_LZMA=y' "$@"
 

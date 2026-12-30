@@ -27,7 +27,7 @@ The manifest uses the upstream `twrp-11` manifest branch and pins TeamWin recove
 
 Wi-Fi, Bluetooth, GPS, GPU and video drivers are modules. Recovery does not need them and the image does not contain them.
 
-The packer uses 2 KiB pages, kernel address `0x8000`, ramdisk address `0x01000000`, tags address `0x100`, and the four J1 device trees in a separate legacy Spreadtrum table. S-Boot edits the chosen tree in place, so each one is padded with 8 KiB of free space. It rejects images over **16,777,216 bytes**, including the Samsung footer. MTP, encrypted backups, exFAT, Bash, Nano and timezone data are omitted. Data decryption is outside this minimal configuration.
+The packer uses 2 KiB pages, kernel address `0x8000`, ramdisk address `0x01000000`, tags address `0x100`, and the four J1 device trees in a separate legacy Spreadtrum table. S-Boot edits the chosen tree in place, so each one is padded with 8 KiB of free space. It rejects images over **16,777,216 bytes**, including the Samsung footer. Encrypted backups, exFAT, Bash, Nano and timezone data are omitted. Data decryption is outside this minimal configuration.
 
 The SPRD table builder comes from `lineage-j13g/android_device_samsung_scx35-common`. The legacy boot image writer comes from `LineageOS/android_system_core` at `6d27634866be5b646a8cea1f9abeae902fd831e5`. Both files retain their upstream license notices.
 
@@ -40,8 +40,11 @@ battery and charging.
 `recovery-image.mk` and the packer of this version were run outside the
 Android build, with that TWRP's files as the ramdisk. The result is 11.5 MB,
 and it reaches TWRP's main menu in the emulator with the ADB gadget bound. A
-full build of TWRP's userspace against this tree has not been repeated since
-the change to 4.19.
+full build of TWRP's userspace against this tree is left to the builder: MTP has been
+tested in the emulator up to the gadget (a stand-in for TWRP's program, 4EE2 with
+both interfaces configured, switching between ADB and MTP), not with a computer.
+Restarting into recovery and Android, and mounting a data partition with quota,
+were tested in the emulator with this tree's files.
 
 ## System partition
 
@@ -84,7 +87,27 @@ TWRP to configfs, names the USB controller and selects the blocking
 transfers. **Without these properties there is no ADB.** 4.19 supports
 asynchronous FunctionFS too, but only the blocking variant has been tried on
 a phone. TWRP still manages the USB gadget, FunctionFS mount and daemon
-lifecycle. MTP stays disabled.
+lifecycle.
+
+MTP shows the internal storage and the microSD card on the computer while ADB
+keeps working. TWRP's program does the work; the SC8830 recovery init file has
+the gadget part of it that TWRP's own `init.rc` lacks for configfs. It can be
+switched off under Mount, "Disable MTP".
+
+## Restarting into recovery
+
+Android's `init` refuses `reboot recovery` when it finds no `misc` partition to
+leave a note in, and then only TWRP's interface starts again. This phone has no
+such partition: its boot loader reads a register that the kernel sets.
+`recovery.fstab` therefore names a RAM disk as `misc`. `init` reads that file
+too and drops all of it at the first line in TWRP's own format, so those lines
+are in `twrp.flags`.
+
+## Data
+
+Android 9 turns on the `quota` feature of the data partition. A kernel without
+`CONFIG_QUOTA` cannot mount such a partition for writing ("failed to mount
+/data"). The build checks that it is built in. Encrypted data is not supported.
 
 Ported from [J13G ADB](https://github.com/lineage-j13g/android_device_samsung_j13g/tree/892dae9267aa/patches/packages_modules_adb)
 and [SCX35 recovery init](https://github.com/lineage-j13g/android_device_samsung_scx35-common/blob/40d666f179a9/rootdir/init.recovery.sc8830.rc).

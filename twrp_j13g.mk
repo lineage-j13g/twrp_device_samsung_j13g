@@ -13,4 +13,5 @@ PRODUCT_AAPT_CONFIG := normal
 PRODUCT_AAPT_PREF_CONFIG := hdpi
 
 PRODUCT_COPY_FILES += \
+    device/samsung/j13g/twrp.flags:$(TARGET_COPY_OUT_RECOVERY)/root/system/etc/twrp.flags \
     device/samsung/j13g/rootdir/init.recovery.sc8830.rc:$(TARGET_COPY_OUT_RECOVERY)/root/init.recovery.sc8830.rc
